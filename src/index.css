@@ -1,0 +1,35 @@
+/* Modern CSS Reset */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* يمنع الـ padding من زيادة حجم العنصر */
+}
+
+html {
+  -webkit-text-size-adjust: 100%; /* لمنع تغيير حجم الخط تلقائياً في آيفون */
+  scroll-behavior: smooth; /* حركة تنقل ناعمة داخل الصفحة */
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased; /* لجعل الخطوط تبدو أنعم في متصفحات معينة */
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%; /* لضمان أن الصور لا تخرج عن إطار الحاوية */
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit; /* لكي تأخذ الحقول نفس خط الموقع بدلاً من خط النظام */
+}
