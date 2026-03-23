@@ -1,0 +1,43 @@
+.navDiv {
+  display: flex;
+  gap: 5px;
+}
+.HeaderOption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.HeaderOptionLineOne {
+  font-weight: 100;
+  opacity: 70%;
+  color: white;
+}
+.HeaderOptionLineTwo {
+  font-weight: 900;
+  font-size: larger;
+  color: white;
+}
+.nav_links {
+  display: flex;
+  align-items: center;
+  height: 100%; /* ليأخذ كامل ارتفاع الهيدر */
+  padding: 1px 8px; /* لإعطاء مساحة ضغط مريحة */
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.HeaderOptionBasket {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cart_icon {
+  margin-top: 10px;
+  width: max-content;
+}
+.cart_conter_div {
+  font-weight: 900;
+  font-size: larger;
+  color: white;
+  margin-top: 10px;
+}

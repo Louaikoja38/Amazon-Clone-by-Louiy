@@ -1,0 +1,10 @@
+.searchBarDiv {
+  display: flex;
+  height: 40px;
+}
+.searchInput{
+    width: 60vw;
+}
+.seacrhIcon{
+    background-color: orange;
+padding: 7px;}

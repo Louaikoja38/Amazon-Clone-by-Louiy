@@ -1,0 +1,11 @@
+.logo_image {
+  width: 100px;
+}
+.logo_link {
+  display: flex;
+  align-items: center;
+  height: 100%; /* ليأخذ كامل ارتفاع الهيدر */
+  padding: 1px 8px; /* لإعطاء مساحة ضغط مريحة */
+  cursor: pointer;
+  text-decoration: none;
+}
