@@ -1,0 +1,72 @@
+/* الحاوية الرئيسية للبطاقة */
+.Login_Layout_div {
+  width: 350px;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  margin: 40px auto; /* لتوسيط الكرت في الصفحة */
+  background-color: white;
+
+  /* التنسيق المطلوب: ظل ناعم وحواف محددة */
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.Login_Layout_div h1 {
+  font-weight: 500;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+/* تنسيق الفورم والمدخلات */
+.login_form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login_form h5 {
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.login_form input {
+  height: 31px;
+  margin-bottom: 10px;
+  background-color: white;
+  border: 1px solid #a6a6a6;
+  border-radius: 3px;
+  padding: 0 7px;
+}
+
+/* زر تسجيل الدخول (أصفر أمازون) */
+.login_button {
+  background: #f0c14b;
+  border-radius: 3px;
+  width: 100%;
+  height: 30px;
+  border: 1px solid;
+  margin-top: 10px;
+  border-color: #a88734 #9c7e31 #846a29;
+  cursor: pointer;
+}
+
+/* النص التوضيحي */
+.login_p {
+  margin-top: 15px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* زر إنشاء حساب جديد (رمادي) */
+.login_form button:last-of-type {
+  background: #e7e9ec;
+  border-radius: 3px;
+  width: 100%;
+  height: 30px;
+  border: 1px solid;
+  margin-top: 20px;
+  border-color: #adb1b8 #a2a6ac #8d9096;
+  cursor: pointer;
+}
