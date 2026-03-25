@@ -2,9 +2,10 @@
   display: flex;
   height: 40px;
 }
-.searchInput{
-    width: 60vw;
+.searchInput {
+  width: 55vw;
 }
-.seacrhIcon{
-    background-color: orange;
-padding: 7px;}
+.seacrhIcon {
+  background-color: orange;
+  padding: 7px;
+}

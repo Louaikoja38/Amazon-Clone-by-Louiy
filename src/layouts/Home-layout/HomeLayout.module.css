@@ -1,0 +1,14 @@
+/* ابحث عن هذا الكلاس في ملف الـ CSS الخاص بالـ HomeLayout */
+.home_layout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* التوسيط أفقيًا */
+  align-items: center; /* التوسيط عموديًا (إذا كان هناك ارتفاع محدد) */
+  width: 90%; /* لضمان أنه يأخذ كامل العرض */
+  max-width: 1500px;
+  
+}
+.products_container{
+  position: relative;
+  margin-top: -250px;
+}

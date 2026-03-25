@@ -5,7 +5,7 @@ import cartIcon from "../../assets/icons/shopping-cart.png";
 import { useAuth } from "../../store/GlobalState";
 import { auth } from "../../services/firebase";
 const NavBar = () => {
-  const { user } = useAuth();
+  const { user, basket } = useAuth();
   console.log("Header User State:", user?.email);
   const handleAuth = () => {
     auth.signOut();
@@ -37,7 +37,7 @@ const NavBar = () => {
       <Link to="/checkout" className={styles.nav_links}>
         <div className={styles.HeaderOptionBasket}>
           <img className={styles.cart_icon} src={cartIcon} alt="cart-Icon" />
-          <div className={styles.cart_conter_div}>5</div>
+          <div className={styles.cart_conter_div}>{basket?.length}</div>
         </div>
       </Link>
     </div>

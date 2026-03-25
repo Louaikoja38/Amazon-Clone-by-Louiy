@@ -1,0 +1,74 @@
+.product_div {
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(69, 106, 109, 0.421);
+  z-index: 1;
+  margin: 10px;
+  padding: 20px;
+  width: 100%; /* العرض الافتراضي */
+  max-width: 400px; /* لضمان عدم تمدد المنتج بشكل قبيح */
+  flex: 1; /* تجعل المنتجات تتقاسم المساحة المتاحة بالتساوي */
+  min-width: 200px;
+  align-items: center;
+  transition:
+    transform 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
+
+  /* ظل خفيف جداً في الحالة الطبيعية */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border-radius: 4px; /* زوايا منحنية بسيطة */
+  cursor: pointer; /* تحويل المؤشر ليد */
+}
+.product_div:hover {
+  /* 1. رفع المنتج للأعلى بمقدار 5 بكسل */
+  transform: translateY(-5px);
+
+  /* 2. إضافة ظل أعمق وأكثر انتشاراً ليعطي إيحاءً بالارتفاع */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+
+  /* 3. زيادة وضوح العناصر الداخلية قليلاً (اختياري) */
+  filter: brightness(1.02);
+}
+
+.product_info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.product_rating img {
+  width: 25px;
+}
+
+.product_info > img {
+  transition: transform 0.5s ease;
+  width: 100%; /* تأخذ كامل عرض العنصر الأب */
+  max-width: 250px; /* لا تزيد عن هذا العرض مهما حدث */
+  height: auto; /* الطول يتحدد تلقائياً للحفاظ على الأبعاد */
+  max-height: 250px; /* لا تزيد عن هذا الطول مهما حدث */
+  object-fit: contain; /* أهم سطر: تضمن احتواء الصورة بالكامل داخل المربع دون مطها */
+  margin-bottom: 15px; /* مسافة بسيطة تحت الصورة */
+  display: block; /* لتسهيل التوسط */
+  margin-left: auto; /* للتوسط أفقيًا */
+  margin-right: auto;
+}
+.product_info > img:hover {
+  transform: scale(1.1);
+}
+.product_rating {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-self: flex-start;
+}
+.product_price {
+  align-self: flex-start;
+  font-size: larger;
+  font-weight: 900;
+  font-size: 20px;
+}
+
+.product_title {
+  max-width: 300px;
+  height: 150px;
+}

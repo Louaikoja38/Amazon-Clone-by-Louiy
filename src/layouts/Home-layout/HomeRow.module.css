@@ -1,0 +1,11 @@
+.home_row {
+  display: flex;
+  flex-direction: row; /* لضمان الاصطفاف الأفقي */
+  flex-wrap: wrap; /* لكي لا تخرج العناصر عن الشاشة في الجوال */
+  justify-content: center;
+  z-index: 1;
+  /* جرب زيادة القيمة لتداخل أعمق مع الصورة */
+  margin-left: 5px;
+  margin-right: 5px;
+  margin-top: 50px;
+}
