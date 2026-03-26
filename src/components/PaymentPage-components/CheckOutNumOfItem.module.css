@@ -1,0 +1,9 @@
+.CheckOutNumOfItem_container {
+  display: flex;
+  justify-content: center;
+  height: fit-content;
+  padding: 20px auto;
+}
+.CheckOutNumOfItem_container a {
+  text-decoration: none;
+}

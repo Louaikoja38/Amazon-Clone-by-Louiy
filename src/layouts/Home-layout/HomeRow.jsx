@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./HomeRow.module.css";
 const HomeRow = ({ children }) => {
-  return <div className={styles.home_row}>HomeRow{children}</div>;
+  return <div className={styles.home_row}>{children}</div>;
 };
 
 export default HomeRow;

@@ -1,0 +1,39 @@
+.basket_product_container {
+  display: flex;
+}
+
+.product_info {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.product_img img {
+  /* تثبيت الأبعاد لتوحيد الشكل */
+  width: 180px; /* عرض ثابت موحد */
+  height: 180px; /* ارتفاع ثابت موحد */
+
+  /* السحر هنا: الحفاظ على النسب دون تمطيط */
+  object-fit: contain;
+
+  /* تحسينات بصرية */
+  transition: transform 0.5s ease;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 15px;
+
+  /* اختيارياً: إضافة خلفية خفيفة جداً للصور الشفافة */
+  border-radius: 4px;
+}
+.star_icon_container {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-self: flex-start;
+}
+.star_icon_container img {
+  width: 25px;
+}

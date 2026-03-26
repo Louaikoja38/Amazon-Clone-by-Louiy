@@ -1,0 +1,25 @@
+button {
+  background: var(--amazon-yellow);
+  border: 1px solid;
+  border-color: #a88734 #9c7e31 #846a29;
+  color: #111;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 19px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 2px 5px 0 rgba(213, 217, 217, 0.5);
+  transition: all 0.2s ease;
+  width: fit-content;
+}
+button:hover {
+  background: var(--amazon-yellow-hover);
+  border-color: #a88734 #9c7e31 #846a29;
+}
+button:active {
+  background: #f0c14b;
+  box-shadow: 0 2px 5px 0 rgba(213, 217, 217, 0.5) inset;
+}

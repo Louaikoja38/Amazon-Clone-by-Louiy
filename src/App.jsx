@@ -6,6 +6,9 @@ import Login_page from "./pages/Login/Login_page";
 import { useEffect } from "react";
 import { useAuth } from "./store/GlobalState";
 import HomeLayout from "./layouts/Home-layout/HomeLayout";
+import CheckOutLayout from "./layouts/CheckOut-Layout/CheckOutLayout";
+import PaymentPageLayout from "./layouts/PaymentPage-layout/PaymentPageLayout";
+import "./styles/ButtonStyle.css";
 function App() {
   const { dispatch, user } = useAuth();
   useEffect(() => {
@@ -45,11 +48,21 @@ function App() {
             <>
               {" "}
               <Header />
-              
+              <CheckOutLayout />
             </>
           }
         />
         <Route path="*" element={<h1>Page not found</h1>} />
+        <Route
+          path="/payment"
+          element={
+            <>
+              {" "}
+              <Header />
+              <PaymentPageLayout />
+            </>
+          }
+        />
       </Routes>
     </div>
   );
