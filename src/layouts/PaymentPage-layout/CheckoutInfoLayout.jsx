@@ -1,17 +1,19 @@
-import { React, useEffect } from "react";
+import { React, useEffect, useState } from "react";
 import styles from "./CheckoutInfoLayout.module.css";
 import { useAuth } from "../../store/GlobalState";
 import BasketProduct from "../../components/checkout-components/BasketProduct";
 import { getBasketTotal } from "../../store/AppReducer";
 import { NumericFormat } from "react-number-format";
-import { CardElement } from "@stripe/react-stripe-js";
+import { CardElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import axios from "../../services/axios.js";
+import { useNavigate } from "react-router-dom";
 const CheckoutInfoLayout = () => {
-  const { user, basket } = useAuth();
+  const navigate = useNavigate();
+  const { user, basket, dispatch } = useAuth();
   const [clientSecret, setClientSecret] = useState();
   const [error, setError] = useState(null);
   const [disabled, setDisabled] = useState(true);
-  const [succeeded, setSucceeded] = useState(flase);
+  const [succeeded, setSucceeded] = useState(false);
   const [processing, setProcessing] = useState("");
   const stripe = useStripe();
   const elements = useElements();
@@ -24,11 +26,31 @@ const CheckoutInfoLayout = () => {
       setClientSecret(response.data.clientSecret);
       return response;
     };
-  }, []);
-  const handleSubmit = (e) => {
+    getClientSecret();
+  }, [basket]);
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setProcessing(true);
+    const payload = await stripe
+      .confirmCardPayment(clientSecret, {
+        payment_method: {
+          card: elements.getElement(CardElement),
+        },
+      })
+      .then(({ paymentIntent }) => {
+        setSucceeded(true);
+        setError(null);
+        setProcessing(false);
+        navigate("/orders", { replace: true });
+        dispatch({
+          type: "EMPTY_BASKET",
+        });
+      });
   };
-  const handleChange = () => {};
+  const handleChange = (e) => {
+    setDisabled(e.empty);
+    setError(e.error ? e.error.message : "");
+  };
   return (
     <div className={styles.CheckoutInfoLayout_container}>
       <div className={styles.payment_section_row_container}>
@@ -78,9 +100,13 @@ const CheckoutInfoLayout = () => {
               thousandSeparator={true}
               prefix={"$"}
             />
-            <button type="submit">
-              <span>Buy Now</span>
+            <button
+              type="submit"
+              disabled={processing || disabled || succeeded}
+            >
+              <span>{processing ? <p>Processing</p> : "Buy Now"}</span>
             </button>
+            {error && <div>{error} </div>}
           </form>
         </div>
       </div>

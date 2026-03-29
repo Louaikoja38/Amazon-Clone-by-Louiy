@@ -9,8 +9,10 @@ import HomeLayout from "./layouts/Home-layout/HomeLayout";
 import CheckOutLayout from "./layouts/CheckOut-Layout/CheckOutLayout";
 import PaymentPageLayout from "./layouts/PaymentPage-layout/PaymentPageLayout";
 import "./styles/ButtonStyle.css";
+import OrdersLayout from "./layouts/Orders-Layout/OrdersLayout";
 function App() {
   const { dispatch, user } = useAuth();
+
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((authUser) => {
       if (authUser) {
@@ -60,6 +62,15 @@ function App() {
               {" "}
               <Header />
               <PaymentPageLayout />
+            </>
+          }
+        />
+        <Route
+          path="/orders"
+          element={
+            <>
+              <Header />
+              <OrdersLayout />
             </>
           }
         />
