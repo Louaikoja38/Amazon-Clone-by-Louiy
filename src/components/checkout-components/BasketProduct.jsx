@@ -1,8 +1,8 @@
 import React from "react";
 import styles from "./BasketProduct.module.css";
 import starIcon from "../../assets/icons/star-icon.png";
-import {useAuth} from "../../store/GlobalState"
-const BasketProduct = ({ id, image, price, title, rating }) => {
+import { useAuth } from "../../store/GlobalState";
+const BasketProduct = ({ id, image, price, title, rating, hiddenButton }) => {
   const { dispatch } = useAuth();
   const removeFromBasket = () => {
     dispatch({
@@ -27,9 +27,11 @@ const BasketProduct = ({ id, image, price, title, rating }) => {
               </p>
             ))}
         </p>
-        <button type="button" onClick={removeFromBasket}>
-          Remove From Basket
-        </button>
+        {!hiddenButton && (
+          <button type="button" onClick={removeFromBasket}>
+            Remove From Basket
+          </button>
+        )}
       </div>
     </div>
   );

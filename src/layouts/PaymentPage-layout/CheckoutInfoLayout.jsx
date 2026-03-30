@@ -7,6 +7,8 @@ import { NumericFormat } from "react-number-format";
 import { CardElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import axios from "../../services/axios.js";
 import { useNavigate } from "react-router-dom";
+import { doc, setDoc } from "firebase/firestore";
+import { db } from "../../services/firebase.js";
 const CheckoutInfoLayout = () => {
   const navigate = useNavigate();
   const { user, basket, dispatch } = useAuth();
@@ -38,6 +40,12 @@ const CheckoutInfoLayout = () => {
         },
       })
       .then(({ paymentIntent }) => {
+        const ref = doc(db, "users", user?.uid, "orders", paymentIntent.id);
+        setDoc(ref, {
+          basket: basket,
+          amount: paymentIntent.amount,
+          created: paymentIntent.created,
+        });
         setSucceeded(true);
         setError(null);
         setProcessing(false);
@@ -81,33 +89,35 @@ const CheckoutInfoLayout = () => {
         </div>
       </div>
       <hr />
-      <div className={styles.payment_section_row_container}>
+      <h3>Payment Method</h3>
+      <div className={styles.payment_section_row_container3}>
         <div className={styles.section_row_title}>
-          <h3>Payment Method</h3>
-          <form onSubmit={handleSubmit}>
-            <CardElement onChange={handleChange} />
-            <NumericFormat
-              renderText={(value) => (
-                <>
-                  <p>
-                    Order Total: <strong>{value}</strong>
-                  </p>
-                </>
-              )}
-              decimalScale={2}
-              value={getBasketTotal(basket)} // القيمة الرقمية
-              displayType={"text"}
-              thousandSeparator={true}
-              prefix={"$"}
-            />
-            <button
-              type="submit"
-              disabled={processing || disabled || succeeded}
-            >
-              <span>{processing ? <p>Processing</p> : "Buy Now"}</span>
-            </button>
-            {error && <div>{error} </div>}
-          </form>
+          <div className={styles.payment_details}>
+            <form onSubmit={handleSubmit} className={styles.payment_form}>
+              <div className={styles.card_element_container}>
+                <CardElement onChange={handleChange} />
+              </div>
+
+              <div className={styles.payment_price_container}>
+                <NumericFormat
+                  renderText={(value) => <h3>Order Total: {value}</h3>}
+                  decimalScale={2}
+                  value={getBasketTotal(basket)}
+                  displayType={"text"}
+                  thousandSeparator={true}
+                  prefix={"$"}
+                />
+                <button
+                  className={styles.buy_button}
+                  disabled={processing || disabled || succeeded}
+                >
+                  <span>{processing ? "Processing..." : "Buy Now"}</span>
+                </button>
+              </div>
+
+              {error && <div className={styles.payment_error}>{error}</div>}
+            </form>
+          </div>
         </div>
       </div>
     </div>

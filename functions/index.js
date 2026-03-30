@@ -3,11 +3,11 @@ const { setGlobalOptions } = require("firebase-functions/v2");
 const logger = require("firebase-functions/logger");
 const express = require("express");
 const cors = require("cors");
-
 const stripe = require("stripe")(
   process.env.STRIPE_SECRET_KEY ||
     "sk_test_51TFyIVFVRgcHtEVVsN4gLzY9tMhicMFMWZmaWsDVKc84PxH7HDipX5lznKFyqcEKdVZOqEgjuNIPpZPA6mQq9N0b006fg0OGFI",
 );
+
 setGlobalOptions({ maxInstances: 10 });
 //app config
 const app = express();

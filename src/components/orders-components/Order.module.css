@@ -1,0 +1,71 @@
+/* الحاوية الرئيسية لكل طلب */
+.order {
+  padding: 40px;
+  margin: 20px 0;
+  border: 1px solid lightgray;
+  background-color: white;
+  position: relative;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* تنسيق تاريخ الطلب */
+.order_date {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #565959;
+  margin-bottom: 5px;
+}
+
+/* تنسيق معرف الطلب (ID) */
+.order_id {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  color: #565959;
+}
+
+.order_id small {
+  font-size: 0.9rem;
+}
+
+/* حاوية المنتجات داخل الطلب */
+.order_items {
+  margin-top: 20px;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+/* تنسيق السعر الإجمالي للطلب */
+.order_total {
+  font-weight: 800;
+  text-align: right;
+  margin-top: 20px;
+  color: #111;
+  font-size: 1.3rem;
+}
+
+/* تحسين شكل عنوان Order */
+.order h2 {
+  margin-bottom: 10px;
+  color: #0f1111;
+  font-size: 1.6rem;
+}
+
+/* استجابة التصميم للموبايل */
+@media (max-width: 768px) {
+  .order {
+    padding: 20px;
+    margin: 10px;
+  }
+
+  .order_id {
+    position: static;
+    margin-top: 10px;
+    display: block;
+  }
+
+  .order_total {
+    text-align: left;
+  }
+}

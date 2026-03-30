@@ -1,0 +1,42 @@
+/* الحاوية الرئيسية للصفحة بالكامل */
+.orders_container {
+  padding: 20px 80px;
+  background-color: #eaeded; /* خلفية رمادية فاتحة لتمييز البطاقات */
+  min-height: 100vh;
+}
+
+/* تنسيق عنوان الصفحة */
+.orders_container h1 {
+  margin: 30px 0;
+  font-size: 2rem;
+  font-weight: 700;
+  border-bottom: 2px solid #fff; /* خط تحت العنوان لإعطائه شكلاً أنيقاً */
+  padding-bottom: 10px;
+  color: #111;
+}
+
+/* حاوية قائمة الطلبات */
+.orders_list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* مسافة عمودية بين كل طلب والآخر */
+}
+
+/* تنسيق رسالة "سجل الدخول لرؤية طلباتك" أو "لا توجد طلبات" */
+.no_orders_msg {
+  text-align: center;
+  padding: 100px;
+  font-size: 1.2rem;
+  color: #565959;
+}
+
+/* استجابة التصميم للشاشات الصغيرة */
+@media (max-width: 768px) {
+  .orders_container {
+    padding: 10px 20px;
+  }
+
+  .orders_container h1 {
+    font-size: 1.5rem;
+  }
+}
