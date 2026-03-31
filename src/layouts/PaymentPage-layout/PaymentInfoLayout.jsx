@@ -1,8 +1,8 @@
 import { React, useEffect, useState } from "react";
-import styles from "./CheckoutInfoLayout.module.css";
-import { useAuth } from "../../store/GlobalState";
-import BasketProduct from "../../components/checkout-components/BasketProduct";
-import { getBasketTotal } from "../../store/AppReducer";
+import styles from "./PaymentInfoLayout.module.css";
+import { useAuth } from "../../store/GlobalState.jsx";
+import BasketProduct from "../../components/checkout-components/BasketProduct.jsx";
+import { getBasketTotal } from "../../store/AppReducer.jsx";
 import { NumericFormat } from "react-number-format";
 import { CardElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import axios from "../../services/axios.js";

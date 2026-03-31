@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./PaymentPageLayout.module.css";
 import CheckOutNumOfItem from "../../components/PaymentPage-components/CheckOutNumOfItem";
-import CheckoutInfoLayout from "./CheckoutInfoLayout";
+import CheckoutInfoLayout from "./PaymentInfoLayout";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 const PaymentPageLayout = () => {

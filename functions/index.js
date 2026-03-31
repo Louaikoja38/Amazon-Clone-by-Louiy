@@ -14,8 +14,10 @@ const app = express();
 app.use(cors({ origin: true }));
 app.use(express.json());
 //api routes
-app.get("/", (req, res) => res.status(200).send("Hello World من أمازون كلون!"));
-
+app.get("/", (req, res) =>
+  res.status(200).send("Amazon Backend is Running! 🚀"),
+);
+//http://127.0.0.1:5001/clone-by-louiy/us-central1/api
 app.post("/payments/create", async (req, res) => {
   try {
     const total = req.query.total;
