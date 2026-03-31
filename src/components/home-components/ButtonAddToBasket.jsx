@@ -16,7 +16,6 @@ const ButtonAddToBasket = ({ id, image, price, title, rating }) => {
       },
     });
   };
-  console.log(basket);
 
   return (
     <div className={styles.product_add_button}>
