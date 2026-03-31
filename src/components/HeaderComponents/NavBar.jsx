@@ -6,7 +6,6 @@ import { useAuth } from "../../store/GlobalState";
 import { auth } from "../../services/firebase";
 const NavBar = () => {
   const { user, basket } = useAuth();
-  console.log("Header User State:", user?.email);
   const handleAuth = () => {
     auth.signOut();
   };
