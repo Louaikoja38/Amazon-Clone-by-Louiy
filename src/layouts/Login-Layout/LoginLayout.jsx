@@ -38,7 +38,6 @@ const LoginLayout = () => {
       if (user) {
         navigate("/");
       }
-      console.log("Registered:", user);
     } catch (error) {
       alert(error.message);
     }
